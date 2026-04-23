@@ -13,7 +13,6 @@ Usage:
     python hanoi.py 6      (63 moves, takes a bit)
 """
 
-import os
 import sys
 import time
 import io
@@ -68,7 +67,10 @@ def draw(src=None, dst=None):
     Inner loop goes left to right across pegs A, B, C.
     That's (n_disks + 1) * 3 cells drawn every frame -- classic grid iteration.
     """
-    os.system('cls' if os.name == 'nt' else 'clear')
+    # \033[2J clears the screen, \033[H moves cursor back to top-left.
+    # This works in any real terminal (VS Code terminal, cmd, bash).
+    # os.system('cls') fails in VS Code's Output panel -- don't use that.
+    print('\033[2J\033[H', end='', flush=True)
 
     col_w = n_disks * 2 + 3    # wide enough for the biggest disk
     total_moves = 2 ** n_disks - 1
